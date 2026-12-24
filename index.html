@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Жаңа жыл 2027 — Отбасылық шырша</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="header">
+      <div class="badge">2027 · Отбасылық мереке</div>
+      <h1>Жаңа жылдық шырша</h1>
+      <p class="subtitle">Шыршадағы 6 ойыншықтың бірін бас — дыбыспен түсіп, ішіндегі хат ашылады.</p>
+
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span id="days">00</span><small>күн</small></div>
+        <div class="time-box"><span id="hours">00</span><small>сағ</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>мин</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>сек</small></div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="tree-panel">
+        <div class="tree-stage" id="treeStage">
+          <canvas id="treeCanvas" width="580" height="620" aria-label="Айналып тұрған шырша"></canvas>
+          <div class="ground" id="ground" aria-label="Жерге түскен сыйлықтар"></div>
+        </div>
+
+        <div class="controls">
+          <button type="button" id="spinBtn" class="btn btn-primary">Айналу: Қосулы</button>
+          <button type="button" id="speedBtn" class="btn btn-ghost">Жылдамдық: 1x</button>
+          <button type="button" id="soundBtn" class="btn btn-ghost">Дыбыс: Қосулы</button>
+          <button type="button" id="resetGroundBtn" class="btn btn-ghost">Шыршаға қайта ілу</button>
+          <button type="button" id="modeBtn" class="btn btn-ghost">Гирлянда: Жыпылық</button>
+          <button type="button" id="randomWishBtn" class="btn btn-gold">Кездейсоқ хат</button>
+        </div>
+      </section>
+
+      <aside class="wish-panel">
+        <div class="letter-card" id="letterCard">
+          <div class="letter-top">
+            <span class="wish-tag" id="wishTag">Хат жабық</span>
+            <span class="letter-seal" id="letterSeal">✉</span>
+          </div>
+          <h2 id="wishTitle">Шыршадан ойыншықты бас</h2>
+          <p id="wishText">Қызыл — Толыбай, Сары — Төремұрат, Көк — Абдулла, Жасыл — Гүлжан, Күлгін — Свежий, Көгілдір — Бағдат.</p>
+        </div>
+
+        <div class="name-lookup">
+          <label for="nameInput">Атымен хат ашу</label>
+          <div class="custom-row">
+            <input id="nameInput" type="text" list="recipientsList" placeholder="Мысалы: Толыбай, Гүлжан..." />
+            <datalist id="recipientsList">
+              <option value="Толыбай"></option>
+              <option value="Төремұрат"></option>
+              <option value="Абдулла"></option>
+              <option value="Гүлжан"></option>
+              <option value="Свежий"></option>
+              <option value="Бағдат"></option>
+            </datalist>
+            <button type="button" id="openByNameBtn" class="btn btn-primary">Ашу</button>
+          </div>
+          <p class="lookup-hint" id="lookupHint">Тізім: Толыбай, Төремұрат, Абдулла, Гүлжан, Свежий, Бағдат</p>
+        </div>
+
+        <div class="custom-wish">
+          <label for="customInput">Хат мәтінін жаңарту (Аты: мәтін)</label>
+          <div class="custom-row">
+            <input id="customInput" type="text" maxlength="180" placeholder="Мысалы: Толыбай: Аман жүріңіз!" />
+            <button type="button" id="addWishBtn" class="btn btn-ghost">Сақтау</button>
+          </div>
+        </div>
+
+        <div class="wish-history">
+          <h3>Отбасы хаттарының күйі</h3>
+          <ul id="wishList"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
